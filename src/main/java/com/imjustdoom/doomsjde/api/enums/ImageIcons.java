@@ -1,7 +1,7 @@
 package com.imjustdoom.doomsjde.api.enums;
 
 public enum ImageIcons {
-    LOGO("icon");
+    LOGO("assets/icon");
 
     private final String path;
 
