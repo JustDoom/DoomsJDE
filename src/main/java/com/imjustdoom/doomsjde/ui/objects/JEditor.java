@@ -1,8 +1,9 @@
 package com.imjustdoom.doomsjde.ui.objects;
 
 import com.imjustdoom.doomsjde.api.JDE;
-import com.parseley.storage.objects.Settings;
-import com.parseley.storage.objects.WorkspaceState;
+import com.parseley.storage.StorageHolder;
+import com.parseley.storage.objects.ClientSettings;
+import com.parseley.storage.v1.objects.WorkspaceState;
 import com.imjustdoom.doomsjde.api.syntax.GenericReader;
 import com.imjustdoom.doomsjde.api.syntax.ReadableType;
 import org.fife.ui.autocomplete.*;
@@ -11,7 +12,6 @@ import org.fife.ui.rsyntaxtextarea.SyntaxConstants;
 import org.fife.ui.rsyntaxtextarea.Theme;
 import org.fife.ui.rsyntaxtextarea.spell.SpellingParser;
 import org.fife.ui.rtextarea.RTextScrollPane;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -30,12 +30,14 @@ public class JEditor extends RTextScrollPane {
     private static final int MAX_FONT_SIZE = 48;
 
     private final JDE instance;
+    private final StorageHolder holder;
     private final RSyntaxTextArea textArea;
 
     private File openFile;
 
     public JEditor(JDE instance) throws IOException {
         this.instance = instance;
+        this.holder = instance.getStorageHolder();
 
         registerFileTypes(new GenericReader(SyntaxConstants.SYNTAX_STYLE_NONE, "*"),
                 new GenericReader(SyntaxConstants.SYNTAX_STYLE_WINDOWS_BATCH, "bat"),
@@ -101,7 +103,7 @@ public class JEditor extends RTextScrollPane {
     }
 
     private void loadSettings() throws IOException {
-        final Settings settings = this.instance.getSettings();
+        final ClientSettings settings = this.holder.getSettings();
 
         this.textArea.setCodeFoldingEnabled(true);
         this.textArea.setInsertPairedCharacters(true);
@@ -112,7 +114,9 @@ public class JEditor extends RTextScrollPane {
         this.textArea.setWhitespaceVisible(settings.visibleWhitespace);
 
         File zip = new File("english_dic.zip");
+
         SpellingParser parser = SpellingParser.createEnglishSpellingParser(zip, true);
+
         this.textArea.addParser(parser);
 
         // RSyntaxTextArea ignores the LaF. It has its own theme system
@@ -120,7 +124,7 @@ public class JEditor extends RTextScrollPane {
                 "/org/fife/ui/rsyntaxtextarea/themes/dark.xml")).apply(this.textArea);
 
         // Apply this after the theme otherwise it is overridden
-        this.textArea.setFont(this.textArea.getFont().deriveFont((float) this.instance.getSettings().zoomLevel));
+        this.textArea.setFont(this.textArea.getFont().deriveFont((float) settings.zoomLevel));
     }
 
     private CompletionProvider createCompletionProvider() {
@@ -167,8 +171,10 @@ public class JEditor extends RTextScrollPane {
         int size = Math.max(MIN_FONT_SIZE, Math.min(MAX_FONT_SIZE, font.getSize() - rot));
         this.textArea.setFont(font.deriveFont((float) size));
 
-        Settings settings = this.instance.getSettings();
+        final ClientSettings settings = this.holder.getSettings();
+
         settings.zoomLevel = size;
-        this.instance.getStorageManager().setSettings(settings);
+
+        this.holder.save();
     }
 }

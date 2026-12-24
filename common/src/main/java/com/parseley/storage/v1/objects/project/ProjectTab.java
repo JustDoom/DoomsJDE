@@ -1,4 +1,4 @@
-package com.parseley.storage.objects.project;
+package com.parseley.storage.v1.objects.project;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

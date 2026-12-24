@@ -1,7 +1,12 @@
 package com.parseley.storage.objects;
 
-public class Settings {
+import org.spongepowered.configurate.objectmapping.ConfigSerializable;
+
+@ConfigSerializable
+public class ClientSettings {
+
     public int zoomLevel = 14;
     public int marginLinePosition = 80;
     public boolean visibleWhitespace = false;
+
 }

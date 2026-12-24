@@ -1,6 +1,6 @@
-package com.parseley.storage.interfaces;
+package com.parseley.storage.v1.interfaces;
 
-import com.parseley.storage.objects.project.ProjectTab;
+import com.parseley.storage.v1.objects.project.ProjectTab;
 import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
 import java.util.Map;

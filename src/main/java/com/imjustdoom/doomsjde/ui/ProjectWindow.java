@@ -2,8 +2,8 @@ package com.imjustdoom.doomsjde.ui;
 
 import com.imjustdoom.doomsjde.api.JDE;
 import com.imjustdoom.doomsjde.api.constants.Colours;
-import com.parseley.storage.StorageManager;
-import com.parseley.storage.objects.WorkspaceState;
+import com.parseley.storage.v1.StorageManager;
+import com.parseley.storage.v1.objects.WorkspaceState;
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import com.imjustdoom.doomsjde.ui.adapters.WindowCloseAdapter;
 import com.imjustdoom.doomsjde.ui.objects.JEditor;

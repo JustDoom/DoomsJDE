@@ -8,6 +8,8 @@ shadow = "9.6.1" # https://github.com/GradleUp/shadow/
 ## File API
 jackson = "3.2.3" # https://github.com/fasterxml/jackson-core
 
+configurate = "4.6.0"
+
 fifesoft-syntax = "4.0.1"
 fifesoft-spellchecker = "3.4.1"
 fifesoft-autocomplete = "4.0.0"
@@ -38,6 +40,8 @@ formdev-flatlaf = { module = "com.formdev:flatlaf", version.ref = "formdev-flatl
 
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit-bom" }
 
+configurate-jackson = { module = "org.spongepowered:configurate-jackson-api", version.ref = "configurate" }
+
 [bundles]
 formdev = [
     "formdev-flatlaf-intellij",
@@ -52,8 +56,7 @@ fifesoft = [
 ]
 
 jackson = [
-    "jacksondatabind",
-    "jackson"
+    "jacksondatabind"
 ]
 
 build = [

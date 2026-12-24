@@ -1,8 +1,8 @@
 package com.imjustdoom.doomsjde.ui;
 
 import com.imjustdoom.doomsjde.api.JDE;
-import com.parseley.storage.StorageManager;
-import com.parseley.storage.objects.Settings;
+import com.parseley.storage.StorageHolder;
+import com.parseley.storage.objects.ClientSettings;
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -10,7 +10,8 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class SettingsWindow extends JFrame {
-    private final StorageManager storageManager;
+
+    private final StorageHolder holder;
     private final JDE instance;
 
     private final JSpinner zoomLevel = new JSpinner(new SpinnerNumberModel(14, 6, 48, 1));
@@ -19,7 +20,7 @@ public class SettingsWindow extends JFrame {
 
     public SettingsWindow(JDE instance) {
         this.instance = instance;
-        this.storageManager = this.instance.getStorageManager();
+        this.holder = this.instance.getStorageHolder();
 
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(new EmptyBorder(16, 16, 16, 16));
@@ -51,7 +52,8 @@ public class SettingsWindow extends JFrame {
     }
 
     private void load() {
-        final Settings settings = this.instance.getSettings();
+        final ClientSettings settings = this.holder.getSettings();
+
         this.zoomLevel.setValue(settings.zoomLevel);
         this.marginLine.setValue(settings.marginLinePosition);
         this.visibleWhitespace.setSelected(settings.visibleWhitespace);
@@ -59,11 +61,14 @@ public class SettingsWindow extends JFrame {
     }
 
     private void save() {
-        final Settings settings = this.instance.getSettings();
+        final ClientSettings settings = this.holder.getSettings();
+
         settings.zoomLevel = (int) this.zoomLevel.getValue();
         settings.marginLinePosition = (int) this.marginLine.getValue();
         settings.visibleWhitespace = this.visibleWhitespace.isSelected();
-        this.instance.getStorageManager().setSettings(settings);
+
+        this.holder.save();
+
         //this.logger.info("Settings saved");
 
         JOptionPane.showMessageDialog(this, "Please restart or re-open the project for the changes to be applied :)");

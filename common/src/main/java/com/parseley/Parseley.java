@@ -1,6 +1,8 @@
 package com.parseley;
 
-import com.parseley.storage.StorageManager;
+import com.parseley.files.FileManager;
+import com.parseley.storage.StorageHolder;
+import com.parseley.storage.v1.StorageManager;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,19 +19,34 @@ public class Parseley {
         this.homeDirectory = Paths.get(System.getProperty("user.home")).resolve(".jde");
         this.workspacePath = this.homeDirectory.resolve("workspace.json");
         this.settingsPath = this.homeDirectory.resolve("settings.json");
-        this.projectsPath = this.homeDirectory.resolve("workspace.json");
+        this.projectsPath = this.homeDirectory.resolve("projects.json");
     }
 
-    private StorageManager storageManager;
+    private FileManager fileManager;
+    private StorageHolder storageHolder;
+    private StorageManager storageManager; // old
 
     public void init() {
         createDirectoryIfNeeded(this.homeDirectory);
-        createFileIfNeeded(this.workspacePath);
-        createFileIfNeeded(this.settingsPath);
-        createFileIfNeeded(this.projectsPath);
+
+        this.fileManager = new FileManager(this.homeDirectory);
+
+        this.fileManager.addPath(this.settingsPath)
+                .addPath(this.workspacePath)
+                .addPath(this.projectsPath);
+
+        this.storageHolder = new StorageHolder(this);
+        this.storageHolder.init();
 
         this.storageManager = new StorageManager(this);
-        this.storageManager.init();
+    }
+
+    public FileManager getFileManager() {
+        return this.fileManager;
+    }
+
+    public StorageHolder getStorageHolder() {
+        return this.storageHolder;
     }
 
     public StorageManager getStorageManager() {

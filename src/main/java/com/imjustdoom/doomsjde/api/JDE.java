@@ -1,11 +1,9 @@
 package com.imjustdoom.doomsjde.api;
 
 import com.formdev.flatlaf.intellijthemes.FlatDraculaIJTheme;
-import com.parseley.Parseley;
-import com.parseley.storage.StorageManager;
-import com.parseley.storage.objects.Settings;
-import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import com.imjustdoom.doomsjde.ui.panels.ProjectBrowser;
+import com.parseley.Parseley;
+import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
@@ -14,23 +12,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Optional;
 
-public final class JDE {
+public final class JDE extends Parseley {
 
-    private final Parseley parseley;
-
-    public JDE() {
-        this.parseley = new Parseley();
-    }
-
-    private StorageManager storageManager;
-    private Settings settings;
-
+    @Override
     public void init() {
-        this.parseley.init();
-
-        this.storageManager = this.parseley.getStorageManager();
-
-        this.settings = this.storageManager.getSettings();
+        super.init();
 
         FlatDraculaIJTheme.setup();
 
@@ -65,17 +51,5 @@ public final class JDE {
         }
 
         return Optional.ofNullable(image);
-    }
-
-    public Parseley getParseley() {
-        return this.parseley;
-    }
-
-    public StorageManager getStorageManager() {
-        return this.parseley.getStorageManager();
-    }
-
-    public Settings getSettings() {
-        return this.settings;
     }
 }

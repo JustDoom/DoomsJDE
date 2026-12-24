@@ -2,7 +2,7 @@ package com.imjustdoom.doomsjde.ui.panels;
 
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import com.imjustdoom.doomsjde.api.JDE;
-import com.parseley.storage.StorageManager;
+import com.parseley.storage.v1.StorageManager;
 import com.imjustdoom.doomsjde.ui.ProjectWindow;
 import com.imjustdoom.doomsjde.ui.objects.Island;
 import org.jspecify.annotations.NonNull;
