@@ -97,7 +97,7 @@ public final class StorageHolder {
             return tabs;
         }
 
-        if (this.parseley.isEmpty(this.projectPath)) {
+        if (this.fileManager.isEmpty(this.projectPath)) {
             return tabs;
         }
 

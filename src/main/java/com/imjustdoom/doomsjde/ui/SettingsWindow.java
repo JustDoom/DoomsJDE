@@ -4,6 +4,7 @@ import com.imjustdoom.doomsjde.api.JDE;
 import com.parseley.storage.StorageHolder;
 import com.parseley.storage.objects.ClientSettings;
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
+import org.tinylog.Logger;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -57,7 +58,8 @@ public class SettingsWindow extends JFrame {
         this.zoomLevel.setValue(settings.zoomLevel);
         this.marginLine.setValue(settings.marginLinePosition);
         this.visibleWhitespace.setSelected(settings.visibleWhitespace);
-        //this.logger.info("Settings loaded");
+
+        Logger.info("Settings have loaded!");
     }
 
     private void save() {
@@ -69,7 +71,7 @@ public class SettingsWindow extends JFrame {
 
         this.holder.save();
 
-        //this.logger.info("Settings saved");
+        Logger.info("Settings have saved!");
 
         JOptionPane.showMessageDialog(this, "Please restart or re-open the project for the changes to be applied :)");
     }

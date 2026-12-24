@@ -29,6 +29,13 @@ public final class FileManager extends AbstractFileManager<FileManager> {
     }
 
     @Override
+    public FileManager init() {
+        createDirectoryIfNeeded(this.path);
+
+        return this;
+    }
+
+    @Override
     public Optional<BasicConfigurationNode> getConfig(final Path path) {
         return getCustomFile(path).map(AbstractCustomFile::getConfig);
     }

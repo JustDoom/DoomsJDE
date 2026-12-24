@@ -9,7 +9,7 @@ import com.imjustdoom.doomsjde.ui.adapters.WindowCloseAdapter;
 import com.imjustdoom.doomsjde.ui.objects.JEditor;
 import com.imjustdoom.doomsjde.ui.objects.JFileTree;
 import com.imjustdoom.doomsjde.ui.objects.JTerminal;
-
+import org.tinylog.Logger;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -101,7 +101,8 @@ public class ProjectWindow extends JFrame {
             final String text = String.format("Unable to read the file '%s', it will need a Reader written for it or will remain unsupported", file.getName());
             // HTML so the label wraps to the width it's given
             this.projectEditorSplitPane.setRightComponent(new JLabel("<html><div align='center'>" + text + "</div></html>", SwingConstants.CENTER));
-            //this.logger.severe(text);
+
+            Logger.error(text);
         }
     }
 

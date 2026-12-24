@@ -6,6 +6,7 @@ import com.parseley.storage.StorageHolder;
 import com.imjustdoom.doomsjde.ui.ProjectWindow;
 import com.imjustdoom.doomsjde.ui.objects.Island;
 import org.jspecify.annotations.NonNull;
+import org.tinylog.Logger;
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
@@ -44,7 +45,7 @@ public class ProjectBrowser extends JFrame {
                         }
 
                         if (!chooser.getSelectedFile().isDirectory()) {
-                            //this.logger.warning("A valid directory must have been selected!");
+                            Logger.warn("A valid directory must be selected!");
 
                             return;
                         }

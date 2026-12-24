@@ -5,7 +5,10 @@ jspecify = "1.0.1" # https://jspecify.dev/docs/using/
 ## Gradle API
 shadow = "9.6.1" # https://github.com/GradleUp/shadow/
 
-configurate = "4.6.0"
+## Configurate API
+configurate = "4.6.0" # https://github.com/ryderbelserion/Configurate/
+
+tinylog = "2.8.1" # https://tinylog.org/getting-started/
 
 fifesoft-syntax = "4.0.1"
 fifesoft-spellchecker = "3.4.1"
@@ -32,7 +35,13 @@ formdev-flatlaf = { module = "com.formdev:flatlaf", version.ref = "formdev-flatl
 
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit-bom" }
 
+# https://github.com/ryderbelserion/Configurate/
 configurate-jackson = { module = "org.spongepowered:configurate-jackson-api", version.ref = "configurate" }
+
+# https://tinylog.org/getting-started/
+tinylog-log4j = { module = "org.tinylog:slf4j-tinylog", version.ref = "tinylog" }
+tinylog-impl = { module = "org.tinylog:tinylog-impl", version.ref = "tinylog" }
+tinylog-api = { module = "org.tinylog:tinylog-api", version.ref = "tinylog" }
 
 [bundles]
 formdev = [
@@ -45,6 +54,12 @@ fifesoft = [
     "fifesoft-spellchecker",
     "fifesoft-syntax",
     "fifesoft-rstaui"
+]
+
+tinylog = [
+    "tinylog-log4j",
+    "tinylog-impl",
+    "tinylog-api"
 ]
 
 build = [

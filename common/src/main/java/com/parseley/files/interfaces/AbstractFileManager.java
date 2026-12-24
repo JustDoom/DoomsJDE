@@ -28,6 +28,8 @@ public abstract class AbstractFileManager<F> {
 
     public abstract F addPath(final Path path);
 
+    public abstract F init();
+
     public F extractFile(final String input, final Predicate<? super JarEntry> predicate) {
         final Path output = this.path.resolve(input);
 
@@ -92,6 +94,14 @@ public abstract class AbstractFileManager<F> {
             }
         } catch (final Exception exception) {
             exception.printStackTrace();
+        }
+    }
+
+    public boolean isEmpty(final Path path) {
+        try {
+            return Files.size(path) == 0;
+        } catch (final IOException exception) {
+            return true;
         }
     }
 }

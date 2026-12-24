@@ -2,8 +2,7 @@ package com.parseley;
 
 import com.parseley.files.FileManager;
 import com.parseley.storage.StorageHolder;
-import java.io.IOException;
-import java.nio.file.Files;
+import org.tinylog.path.DynamicSegment;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
@@ -21,15 +20,14 @@ public class Parseley {
         this.projectsPath = this.homeDirectory.resolve("projects.json");
     }
 
-    private FileManager fileManager;
     private StorageHolder storageHolder;
+    private FileManager fileManager;
 
     public void init() {
-        createDirectoryIfNeeded(this.homeDirectory);
+        DynamicSegment.setText(this.homeDirectory.toAbsolutePath().resolve("logs").toString());
 
         this.fileManager = new FileManager(this.homeDirectory);
-
-        this.fileManager.addPath(this.settingsPath)
+        this.fileManager.init().addPath(this.settingsPath)
                 .addPath(this.workspacePath)
                 .addPath(this.projectsPath);
 
@@ -37,12 +35,12 @@ public class Parseley {
         this.storageHolder.init();
     }
 
-    public FileManager getFileManager() {
-        return this.fileManager;
-    }
-
     public StorageHolder getStorageHolder() {
         return this.storageHolder;
+    }
+
+    public FileManager getFileManager() {
+        return this.fileManager;
     }
 
     public Path getHomeDirectory() {
@@ -59,33 +57,5 @@ public class Parseley {
 
     public Path getSettingsPath() {
         return this.settingsPath;
-    }
-
-    public void createDirectoryIfNeeded(Path path) {
-        try {
-            if (!Files.exists(path)) {
-                Files.createDirectory(path);
-            }
-        } catch (final Exception exception) {
-            exception.printStackTrace();
-        }
-    }
-
-    public void createFileIfNeeded(Path path) {
-        try {
-            if (!Files.exists(path)) {
-                Files.createFile(path);
-            }
-        } catch (final Exception exception) {
-            exception.printStackTrace();
-        }
-    }
-
-    public boolean isEmpty(final Path path) {
-        try {
-            return Files.size(path) == 0;
-        } catch (final IOException exception) {
-            return true;
-        }
     }
 }
