@@ -1,3 +1,3 @@
-rootProject.name = "DoomsJDE"
+rootProject.name = "Parseley"
 
-include("common")
+include("common", "client")

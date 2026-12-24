@@ -1,5 +1,6 @@
 plugins {
     id("com.gradleup.shadow")
+
     `java-library`
 }
 
@@ -35,5 +36,9 @@ tasks {
 
     build {
         dependsOn(shadowJar)
+    }
+
+    jar {
+        enabled = false
     }
 }

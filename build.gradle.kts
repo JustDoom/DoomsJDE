@@ -5,7 +5,7 @@ plugins {
 }
 
 application {
-    mainClass = "Main"
+    mainClass.set("Main")
 
     applicationDefaultJvmArgs = listOf(
         "-Xmx1g",
@@ -22,17 +22,32 @@ dependencies {
     implementation(libs.bundles.fifesoft)
     implementation(libs.bundles.formdev)
 
-    api(project(":common"))
+    compileOnly(project(":client"))
+    compileOnly(project(":common"))
 }
 
 tasks {
-    jar {
-        manifest {
-            attributes["Main-Class"] = application.mainClass
+    shadowJar {
+        val plugins = subprojects.map { project -> project.tasks.shadowJar }
+
+        dependsOn(plugins)
+
+        plugins.forEach { plugin ->
+            from(zipTree(plugin.flatMap { project -> project.archiveFile })) { exclude("META-INF/MANIFEST.MF") }
         }
     }
 
-    test {
-        useJUnitPlatform()
+    register("runParseley", JavaExec::class) {
+        description = "Runs the client instance."
+        group = "parseley"
+
+        classpath = files(shadowJar.flatMap { it.archiveFile })
+        mainClass.set("Main")
+
+        jvmArgs = listOf(
+            "-Xmx1g",
+            "-Dawt.useSystemAAFontSettings=on",
+            "-Dswing.aatext=true",
+        )
     }
 }
