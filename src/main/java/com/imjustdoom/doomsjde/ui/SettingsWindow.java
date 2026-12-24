@@ -3,7 +3,7 @@ package com.imjustdoom.doomsjde.ui;
 import com.imjustdoom.doomsjde.api.JDE;
 import com.parseley.storage.StorageHolder;
 import com.parseley.storage.objects.ClientSettings;
-import com.imjustdoom.doomsjde.api.enums.ImageIcons;
+import com.parseley.api.enums.ImageIcons;
 import org.tinylog.Logger;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

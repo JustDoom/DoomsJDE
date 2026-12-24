@@ -1,10 +1,16 @@
 package com.parseley;
 
+import com.parseley.api.enums.ImageIcons;
 import com.parseley.files.FileManager;
 import com.parseley.storage.StorageHolder;
 import org.tinylog.path.DynamicSegment;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Optional;
 
 public class Parseley {
 
@@ -57,5 +63,19 @@ public class Parseley {
 
     public Path getSettingsPath() {
         return this.settingsPath;
+    }
+
+    public Optional<BufferedImage> readLogo(final ImageIcons icon) {
+        BufferedImage image = null;
+
+        try (final InputStream inputStream = getClass().getClassLoader().getResourceAsStream(icon.getPath() + ".png")) {
+            if (inputStream != null) {
+                image = ImageIO.read(inputStream);
+            }
+        } catch (final IOException exception) {
+            exception.printStackTrace();
+        }
+
+        return Optional.ofNullable(image);
     }
 }

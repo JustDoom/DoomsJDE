@@ -1,6 +1,6 @@
 package com.imjustdoom.doomsjde.ui.panels;
 
-import com.imjustdoom.doomsjde.api.enums.ImageIcons;
+import com.parseley.api.enums.ImageIcons;
 import com.imjustdoom.doomsjde.api.JDE;
 import com.parseley.storage.StorageHolder;
 import com.imjustdoom.doomsjde.ui.ProjectWindow;

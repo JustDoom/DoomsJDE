@@ -1,12 +1,12 @@
 package com.imjustdoom.doomsjde.api.syntax;
 
 import org.fife.ui.rsyntaxtextarea.SyntaxConstants;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 
 public class GenericReader implements ReadableType {
+
     private final String[] fileTypes;
     private final String syntaxHighlighter;
 

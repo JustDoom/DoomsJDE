@@ -1,4 +1,4 @@
-package com.imjustdoom.doomsjde.api.constants;
+package com.parseley.api.constants;
 
 import java.awt.*;
 
