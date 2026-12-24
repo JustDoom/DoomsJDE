@@ -3,7 +3,6 @@ package com.imjustdoom.doomsjde.ui.objects;
 import com.imjustdoom.doomsjde.api.JDE;
 import com.parseley.storage.StorageHolder;
 import com.parseley.storage.objects.ClientSettings;
-import com.parseley.storage.v1.objects.WorkspaceState;
 import com.imjustdoom.doomsjde.api.syntax.GenericReader;
 import com.imjustdoom.doomsjde.api.syntax.ReadableType;
 import org.fife.ui.autocomplete.*;
@@ -29,14 +28,12 @@ public class JEditor extends RTextScrollPane {
     private static final int MIN_FONT_SIZE = 6;
     private static final int MAX_FONT_SIZE = 48;
 
-    private final JDE instance;
     private final StorageHolder holder;
     private final RSyntaxTextArea textArea;
 
     private File openFile;
 
     public JEditor(JDE instance) throws IOException {
-        this.instance = instance;
         this.holder = instance.getStorageHolder();
 
         registerFileTypes(new GenericReader(SyntaxConstants.SYNTAX_STYLE_NONE, "*"),
@@ -98,7 +95,8 @@ public class JEditor extends RTextScrollPane {
             this.textArea.setEditable(true);
         } finally {
             this.openFile = file;
-            this.instance.getStorageManager().addWorkspaceState(directory.getName(), new WorkspaceState(file.getAbsolutePath().replace(directory.getAbsolutePath(), "")));
+
+            this.holder.addLastFile(directory.getName(), file.getAbsolutePath().replace(directory.getAbsolutePath(), ""));
         }
     }
 

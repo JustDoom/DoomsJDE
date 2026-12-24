@@ -2,7 +2,7 @@ package com.imjustdoom.doomsjde.ui.panels;
 
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import com.imjustdoom.doomsjde.api.JDE;
-import com.parseley.storage.v1.StorageManager;
+import com.parseley.storage.StorageHolder;
 import com.imjustdoom.doomsjde.ui.ProjectWindow;
 import com.imjustdoom.doomsjde.ui.objects.Island;
 import org.jspecify.annotations.NonNull;
@@ -14,12 +14,12 @@ import java.nio.file.Path;
 
 public class ProjectBrowser extends JFrame {
 
+    private final StorageHolder storageHolder;
     private final JDE instance;
-    private final StorageManager storageManager;
 
     public ProjectBrowser(@NonNull final JDE instance) {
+        this.storageHolder = instance.getStorageHolder();
         this.instance = instance;
-        this.storageManager = this.instance.getStorageManager();
     }
 
     public ProjectBrowser init() {
@@ -52,7 +52,7 @@ public class ProjectBrowser extends JFrame {
                         dispose();
 
                         try {
-                            this.storageManager.addProject(chooser.getSelectedFile().getName(), Path.of(chooser.getSelectedFile().getAbsolutePath()));
+                            this.storageHolder.addProject(chooser.getSelectedFile().getName(), Path.of(chooser.getSelectedFile().getAbsolutePath()));
 
                             new ProjectWindow(this.instance, chooser.getSelectedFile()).setVisible(true);
                         } catch (final Exception exception) {
@@ -64,16 +64,16 @@ public class ProjectBrowser extends JFrame {
         int MAX_BUTTON_HEIGHT = 40;
 
         final JPanel projects = new Island().withBoxLayout(BoxLayout.Y_AXIS).withIsland(builder -> {
-            this.storageManager.getProjects().forEach((_, tab) -> {
+            this.storageHolder.getProjects().forEach((_, project) -> {
                 builder.withButton(button -> {
-                    button.setText("%s - %s".formatted(tab.projectName, tab.projectPath));
+                    button.setText("%s - %s".formatted(project.projectName, project.projectPath));
                     button.setIcon(null);
 
                     button.addActionListener(_ -> {
                         dispose();
 
                         try {
-                            new ProjectWindow(this.instance, new File(tab.projectPath)).setVisible(true);
+                            new ProjectWindow(this.instance, new File(project.projectPath)).setVisible(true);
                         } catch (final IOException exception) {
                             throw new RuntimeException(exception);
                         }

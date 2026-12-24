@@ -2,7 +2,6 @@ package com.parseley;
 
 import com.parseley.files.FileManager;
 import com.parseley.storage.StorageHolder;
-import com.parseley.storage.v1.StorageManager;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -24,7 +23,6 @@ public class Parseley {
 
     private FileManager fileManager;
     private StorageHolder storageHolder;
-    private StorageManager storageManager; // old
 
     public void init() {
         createDirectoryIfNeeded(this.homeDirectory);
@@ -37,8 +35,6 @@ public class Parseley {
 
         this.storageHolder = new StorageHolder(this);
         this.storageHolder.init();
-
-        this.storageManager = new StorageManager(this);
     }
 
     public FileManager getFileManager() {
@@ -47,10 +43,6 @@ public class Parseley {
 
     public StorageHolder getStorageHolder() {
         return this.storageHolder;
-    }
-
-    public StorageManager getStorageManager() {
-        return this.storageManager;
     }
 
     public Path getHomeDirectory() {

@@ -2,8 +2,8 @@ package com.imjustdoom.doomsjde.ui;
 
 import com.imjustdoom.doomsjde.api.JDE;
 import com.imjustdoom.doomsjde.api.constants.Colours;
-import com.parseley.storage.v1.StorageManager;
-import com.parseley.storage.v1.objects.WorkspaceState;
+import com.parseley.storage.StorageHolder;
+import com.parseley.storage.objects.project.Project;
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import com.imjustdoom.doomsjde.ui.adapters.WindowCloseAdapter;
 import com.imjustdoom.doomsjde.ui.objects.JEditor;
@@ -24,7 +24,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class ProjectWindow extends JFrame {
-    private final StorageManager storageManager;
+
+    private final StorageHolder storageHolder;
     private final JDE instance;
 
     private final JSplitPane projectEditorSplitPane;
@@ -36,8 +37,8 @@ public class ProjectWindow extends JFrame {
     private final JTerminal terminal;
 
     public ProjectWindow(JDE instance, File directory) throws IOException {
+        this.storageHolder = instance.getStorageHolder();
         this.instance = instance;
-        this.storageManager = this.instance.getStorageManager();
 
         // UI setup - Create the elements
         JPanel panel = new JPanel(new BorderLayout());
@@ -73,7 +74,7 @@ public class ProjectWindow extends JFrame {
         panel.add(this.terminalEditorSplitPane, BorderLayout.CENTER);
 
         // Run after UI setup as it modifies the UI
-        setupState(directory, this.storageManager.getAllWorkspaceData().get(directory.getName()));
+        setupState(directory, this.storageHolder.getProject(directory.getName()));
 
         setContentPane(panel);
 
@@ -107,18 +108,22 @@ public class ProjectWindow extends JFrame {
     /**
      * Sets the last used workspace state. Such as open files
      */
-    private void setupState(File directory, WorkspaceState state) {
-        if (state == null) {
+    private void setupState(File directory, Project project) {
+        if (project == null) {
             // Don't show a blank editor area when a new project is opened with no opened file history
             this.projectEditorSplitPane.setRightComponent(new JLabel("<html><div align='center'>No file selected</div></html>", SwingConstants.CENTER));
+
+            return;
+        }
+
+        Path path = Path.of(directory.getAbsoluteFile() + project.lastFile);
+
+        if (Files.exists(path)) {
+            setEditorFile(directory, path.toFile());
         } else {
-            Path path = Path.of(directory.getAbsoluteFile() + state.lastFile());
-            if (Files.exists(path)) {
-                setEditorFile(directory, path.toFile());
-            } else {
-                final String text = String.format("Unable to find the file '%s' :(\nPlease make sure it exists", path.toAbsolutePath());
-                this.projectEditorSplitPane.setRightComponent(new JLabel("<html><div align='center'>" + text + "</div></html>", SwingConstants.CENTER));
-            }
+            final String text = String.format("Unable to find the file '%s' :(\nPlease make sure it exists", path.toAbsolutePath());
+
+            this.projectEditorSplitPane.setRightComponent(new JLabel("<html><div align='center'>" + text + "</div></html>", SwingConstants.CENTER));
         }
     }
 
