@@ -22,8 +22,8 @@ dependencies {
     implementation(libs.bundles.fifesoft)
     implementation(libs.bundles.formdev)
 
-    compileOnly(project(":client"))
     compileOnly(project(":common"))
+    compileOnly(project(":client"))
 }
 
 tasks {
