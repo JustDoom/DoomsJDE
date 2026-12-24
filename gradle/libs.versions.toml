@@ -17,11 +17,10 @@ formdev-flatlaf = "3.7.2"
 
 junit-bom = "6.1.3"
 
-[plugins]
-# https://github.com/GradleUp/shadow
-shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
-
 [libraries]
+# https://github.com/GradleUp/shadow
+shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+
 # https://github.com/fasterxml/jackson-core
 jackson = { module = "tools.jackson.core:jackson-core", version.ref = "jackson"}
 jacksondatabind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }
@@ -55,4 +54,8 @@ fifesoft = [
 jackson = [
     "jacksondatabind",
     "jackson"
+]
+
+build = [
+    "shadow"
 ]

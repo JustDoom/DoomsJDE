@@ -1,27 +1,17 @@
 plugins {
-    `java-library`
+    `java-plugin`
+
     application
-    alias(libs.plugins.shadow)
 }
 
 application {
     mainClass = "Main"
+
     applicationDefaultJvmArgs = listOf(
         "-Xmx1g",
         "-Dawt.useSystemAAFontSettings=on",
         "-Dswing.aatext=true",
     )
-}
-
-group = "com.imjustdoom.doomsjde"
-version = "1.0-SNAPSHOT"
-
-java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(27))
-}
-
-repositories {
-    mavenCentral()
 }
 
 dependencies {
@@ -32,23 +22,11 @@ dependencies {
     implementation(libs.bundles.fifesoft)
     implementation(libs.bundles.formdev)
     implementation(libs.bundles.jackson)
-    implementation(libs.jspecify)
+
+    api(project(":common"))
 }
 
 tasks {
-    compileJava {
-        options.encoding = Charsets.UTF_8.name()
-        options.release.set(27)
-    }
-
-    build {
-        dependsOn(shadowJar)
-    }
-
-    shadowJar {
-        mergeServiceFiles()
-    }
-
     jar {
         manifest {
             attributes["Main-Class"] = application.mainClass
