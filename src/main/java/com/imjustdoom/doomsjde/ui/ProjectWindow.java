@@ -110,7 +110,7 @@ public class ProjectWindow extends JFrame {
      * Sets the last used workspace state. Such as open files
      */
     private void setupState(File directory, Project project) {
-        if (project == null) {
+        if (project == null || project.lastFile.isBlank()) {
             // Don't show a blank editor area when a new project is opened with no opened file history
             this.projectEditorSplitPane.setRightComponent(new JLabel("<html><div align='center'>No file selected</div></html>", SwingConstants.CENTER));
 

@@ -38,7 +38,7 @@ public final class StorageHolder {
 
             config.write(projectPath.toAbsolutePath(), projectName, "project_path");
             config.write(projectName, projectName, "project_name");
-            config.write("N/A", projectName, "last_file");
+            config.write("", projectName, "last_file");
 
             config.save();
         });
