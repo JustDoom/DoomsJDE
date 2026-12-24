@@ -1,12 +1,6 @@
-import com.parseley.Parseley;
 import com.parseley.ParseleyClient;
+import javafx.application.Application;
 
 void main() {
-    final Parseley parseley = new Parseley();
-
-    parseley.init();
-
-    final ParseleyClient client = new ParseleyClient(parseley);
-
-    client.run();
+    Application.launch(ParseleyClient.class);
 }

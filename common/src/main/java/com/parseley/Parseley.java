@@ -3,9 +3,8 @@ package com.parseley;
 import com.parseley.api.enums.ImageIcons;
 import com.parseley.files.FileManager;
 import com.parseley.storage.StorageHolder;
+import javafx.scene.image.Image;
 import org.tinylog.path.DynamicSegment;
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
@@ -14,7 +13,9 @@ import java.util.Optional;
 
 public class Parseley {
 
+    private final Path styleDirectory;
     private final Path homeDirectory;
+
     private final Path workspacePath;
     private final Path settingsPath;
     private final Path projectsPath;
@@ -24,6 +25,7 @@ public class Parseley {
         this.workspacePath = this.homeDirectory.resolve("workspace.json");
         this.settingsPath = this.homeDirectory.resolve("settings.json");
         this.projectsPath = this.homeDirectory.resolve("projects.json");
+        this.styleDirectory = this.homeDirectory.resolve("styles");
     }
 
     private StorageHolder storageHolder;
@@ -36,6 +38,8 @@ public class Parseley {
         this.fileManager.init().addPath(this.settingsPath)
                 .addPath(this.workspacePath)
                 .addPath(this.projectsPath);
+
+        this.fileManager.extractFolder("styles", ".css", this.homeDirectory);
 
         this.storageHolder = new StorageHolder(this);
         this.storageHolder.init();
@@ -65,12 +69,16 @@ public class Parseley {
         return this.settingsPath;
     }
 
-    public Optional<BufferedImage> readLogo(final ImageIcons icon) {
-        BufferedImage image = null;
+    public Path getStyleDirectory() {
+        return styleDirectory;
+    }
 
-        try (final InputStream inputStream = getClass().getClassLoader().getResourceAsStream(icon.getPath() + ".png")) {
+    public Optional<Image> readLogo(final ImageIcons icon) {
+        Image image = null;
+
+        try (final InputStream inputStream = getClass().getClassLoader().getResourceAsStream(icon.getPath())) {
             if (inputStream != null) {
-                image = ImageIO.read(inputStream);
+                image = new Image(inputStream);
             }
         } catch (final IOException exception) {
             exception.printStackTrace();

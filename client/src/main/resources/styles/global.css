@@ -1,0 +1,16 @@
+.root {
+    -fx-font-family: "Jetbrains Mono", "System", sans-serif;
+    -fx-font-size: 16px;
+}
+
+.separator:horizontal .line {
+    -fx-border-color: "#626885";
+}
+
+#settings:hover {
+    -fx-background-color: gray;
+}
+
+#settings {
+    -fx-text-fill: red;
+}

@@ -5,6 +5,11 @@ jspecify = "1.0.1" # https://jspecify.dev/docs/using/
 ## Gradle API
 shadow = "9.6.1" # https://github.com/GradleUp/shadow/
 
+## UI API
+javafx = "0.1.0" # https://github.com/openjfx/javafx-gradle-plugin/
+atlantafx = "3.0.0" # https://github.com/mkpaz/atlantafx/
+cssfx = "11.4.0" # https://github.com/mcfoggy/cssfx
+
 ## Configurate API
 configurate = "4.6.0" # https://github.com/ryderbelserion/Configurate/
 
@@ -21,6 +26,13 @@ junit-bom = "6.1.3"
 [libraries]
 # https://github.com/GradleUp/shadow
 shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+
+# https://github.com/openjfx/javafx-gradle-plugin
+javafx = { module = "org.openjfx.javafxplugin:org.openjfx.javafxplugin.gradle.plugin", version.ref = "javafx" }
+# https://github.com/mkpaz/atlantafx
+atlantafx-base = { module = "io.github.mkpaz:atlantafx-base", version.ref = "atlantafx" }
+# https://github.com/mcfoggy/cssfx
+cssfx = { module = "fr.brouillard.oss:cssfx", version.ref = "cssfx" }
 
 # https://jspecify.dev/docs/using/
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
@@ -61,5 +73,6 @@ tinylog = [
 ]
 
 build = [
-    "shadow"
+    "shadow",
+    "javafx"
 ]

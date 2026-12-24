@@ -97,7 +97,7 @@ public class ProjectBrowser extends JFrame {
 
         setMinimumSize(new Dimension(512, 512));
 
-        this.instance.readLogo(ImageIcons.LOGO).ifPresent(this::setIconImage);
+        //this.instance.readLogo(ImageIcons.LOGO).ifPresent(this::setIconImage);
 
         //this reduces the windows to fit the size of the content, so minimum size above is nice to have.
         pack();

@@ -9,4 +9,7 @@ public class ClientSettings {
     public int marginLinePosition = 80;
     public boolean visibleWhitespace = false;
 
+    // dark;light;system
+    public String theme = "system";
+
 }

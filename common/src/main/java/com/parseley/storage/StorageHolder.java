@@ -36,9 +36,23 @@ public final class StorageHolder {
                 return;
             }
 
-            config.write(projectPath.toAbsolutePath(), projectName, "project_path");
+            try {
+                final Project project = new Project();
+
+                project.projectPath = projectPath.toAbsolutePath().toString();
+                project.projectName = projectName;
+
+                configuration.node(projectName).set(Project.class, new Project());
+            } catch (final SerializationException exception) {
+                exception.printStackTrace();
+            }
+
+            /*config.write(projectPath.toAbsolutePath(), projectName, "project_path");
             config.write(projectName, projectName, "project_name");
             config.write("", projectName, "last_file");
+
+            config.write(512, projectName, "resolution", "height");
+            config.write(512, projectName, "resolution", "width");*/
 
             config.save();
         });

@@ -1,4 +1,5 @@
 plugins {
+    id("org.openjfx.javafxplugin")
     id("com.gradleup.shadow")
 
     `java-library`
@@ -11,13 +12,23 @@ repositories {
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(27))
+}
+
+javafx {
+    version = "27"
+
+    modules(
+        "javafx.controls",
+        "javafx.fxml",
+        "javafx.graphics"
+    )
 }
 
 tasks {
     compileJava {
         options.encoding = Charsets.UTF_8.name()
-        options.release.set(25)
+        options.release.set(27)
     }
 
     processResources {

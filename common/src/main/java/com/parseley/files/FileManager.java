@@ -19,9 +19,7 @@ public final class FileManager extends AbstractFileManager<FileManager> {
 
     @Override
     public FileManager addPath(final Path path) {
-        final String fileName = path.getFileName().toString();
-
-        extractFile(fileName, entry -> entry.getName().equalsIgnoreCase(fileName));
+        extractFile(path.getFileName().toString());
 
         this.nodes.putIfAbsent(path, new JsonCustomFile(path).load());
 

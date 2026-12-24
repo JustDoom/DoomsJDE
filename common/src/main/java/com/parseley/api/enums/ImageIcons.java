@@ -5,7 +5,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public enum ImageIcons {
 
-    LOGO("assets/icon");
+    LOGO("assets/icon.png");
 
     private final String path;
 
