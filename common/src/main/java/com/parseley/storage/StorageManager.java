@@ -1,9 +1,10 @@
-package com.imjustdoom.doomsjde.api.storage;
+package com.parseley.storage;
 
-import com.imjustdoom.doomsjde.api.storage.interfaces.IStorageManager;
-import com.imjustdoom.doomsjde.api.storage.objects.Settings;
-import com.imjustdoom.doomsjde.api.storage.objects.WorkspaceState;
-import com.imjustdoom.doomsjde.api.storage.objects.project.ProjectTab;
+import com.parseley.Parseley;
+import com.parseley.storage.interfaces.IStorageManager;
+import com.parseley.storage.objects.Settings;
+import com.parseley.storage.objects.WorkspaceState;
+import com.parseley.storage.objects.project.ProjectTab;
 import org.jspecify.annotations.NullMarked;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.SerializationFeature;
@@ -14,8 +15,6 @@ import java.time.Instant;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
-import java.util.logging.Logger;
 
 @NullMarked
 public class StorageManager extends IStorageManager {
@@ -24,8 +23,17 @@ public class StorageManager extends IStorageManager {
             .enable(SerializationFeature.INDENT_OUTPUT)
             .build();
 
-    public StorageManager(final Path homeDirectory, final Logger logger) {
-        super(homeDirectory, logger);
+    private final Parseley parseley;
+    private final Path workspacePath;
+    private final Path projectsPath;
+    private final Path settingsPath;
+
+    public StorageManager(final Parseley parseley) {
+        this.parseley = parseley;
+
+        this.workspacePath = this.parseley.getWorkspacePath();
+        this.projectsPath = this.parseley.getProjectsPath();
+        this.settingsPath = this.parseley.getSettingsPath();
     }
 
     @Override
@@ -39,9 +47,9 @@ public class StorageManager extends IStorageManager {
         project.projectName = name;
         project.projectPath = projectPath.toAbsolutePath().toString();
 
-        projects.put(UUID.ofEpochMillis(Instant.now().toEpochMilli()).toString(), project);
+        projects.put(Instant.ofEpochMilli(Instant.now().toEpochMilli()).toString(), project);
 
-        this.instance.writeValue(this.projectPath, projects);
+        this.instance.writeValue(this.projectsPath, projects);
     }
 
     @Override
@@ -51,23 +59,20 @@ public class StorageManager extends IStorageManager {
 
     @Override
     public Map<String, ProjectTab> getProjects() {
-        if (!Files.exists(this.projectPath)) {
+        if (!Files.exists(this.projectsPath)) {
             return Collections.emptyMap();
         }
 
-        if (isEmpty(this.projectPath)) {
+        if (this.parseley.isEmpty(this.projectsPath)) {
             return Collections.emptyMap();
         }
 
-        return this.instance.readValue(this.projectPath, new TypeReference<>() {});
+        return this.instance.readValue(this.projectsPath, new TypeReference<>() {});
     }
 
     @Override
     public void init() {
-        createDirectoryIfNeeded(this.homeDirectory);
-        createFileIfNeeded(this.settingsPath);
-        createFileIfNeeded(this.projectPath);
-        createFileIfNeeded(this.workspacePath);
+
     }
 
     public Map<String, WorkspaceState> getAllWorkspaceData() {
@@ -75,7 +80,7 @@ public class StorageManager extends IStorageManager {
             return Collections.emptyMap();
         }
 
-        if (isEmpty(this.workspacePath)) {
+        if (this.parseley.isEmpty(this.workspacePath)) {
             return Collections.emptyMap();
         }
 
@@ -96,7 +101,7 @@ public class StorageManager extends IStorageManager {
             return new Settings();
         }
 
-        if (isEmpty(this.settingsPath)) {
+        if (this.parseley.isEmpty(this.settingsPath)) {
             return new Settings();
         }
 

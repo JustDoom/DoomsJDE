@@ -1,19 +1,16 @@
 package com.imjustdoom.doomsjde.ui;
 
 import com.imjustdoom.doomsjde.api.JDE;
-import com.imjustdoom.doomsjde.api.storage.StorageManager;
-import com.imjustdoom.doomsjde.api.storage.objects.Settings;
+import com.parseley.storage.StorageManager;
+import com.parseley.storage.objects.Settings;
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
-
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.logging.Logger;
 
 public class SettingsWindow extends JFrame {
     private final StorageManager storageManager;
-    private final Logger logger;
     private final JDE instance;
 
     private final JSpinner zoomLevel = new JSpinner(new SpinnerNumberModel(14, 6, 48, 1));
@@ -22,7 +19,6 @@ public class SettingsWindow extends JFrame {
 
     public SettingsWindow(JDE instance) {
         this.instance = instance;
-        this.logger = this.instance.getLogger();
         this.storageManager = this.instance.getStorageManager();
 
         JPanel panel = new JPanel(new BorderLayout());
@@ -59,7 +55,7 @@ public class SettingsWindow extends JFrame {
         this.zoomLevel.setValue(settings.zoomLevel);
         this.marginLine.setValue(settings.marginLinePosition);
         this.visibleWhitespace.setSelected(settings.visibleWhitespace);
-        this.logger.info("Settings loaded");
+        //this.logger.info("Settings loaded");
     }
 
     private void save() {
@@ -68,7 +64,7 @@ public class SettingsWindow extends JFrame {
         settings.marginLinePosition = (int) this.marginLine.getValue();
         settings.visibleWhitespace = this.visibleWhitespace.isSelected();
         this.instance.getStorageManager().setSettings(settings);
-        this.logger.info("Settings saved");
+        //this.logger.info("Settings saved");
 
         JOptionPane.showMessageDialog(this, "Please restart or re-open the project for the changes to be applied :)");
     }

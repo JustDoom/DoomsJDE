@@ -3,5 +3,7 @@ plugins {
 }
 
 dependencies {
+    implementation(libs.bundles.jackson)
+
     api(libs.jspecify)
 }

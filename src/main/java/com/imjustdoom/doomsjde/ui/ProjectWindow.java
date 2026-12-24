@@ -2,8 +2,8 @@ package com.imjustdoom.doomsjde.ui;
 
 import com.imjustdoom.doomsjde.api.JDE;
 import com.imjustdoom.doomsjde.api.constants.Colours;
-import com.imjustdoom.doomsjde.api.storage.StorageManager;
-import com.imjustdoom.doomsjde.api.storage.objects.WorkspaceState;
+import com.parseley.storage.StorageManager;
+import com.parseley.storage.objects.WorkspaceState;
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import com.imjustdoom.doomsjde.ui.adapters.WindowCloseAdapter;
 import com.imjustdoom.doomsjde.ui.objects.JEditor;
@@ -22,11 +22,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.logging.Logger;
 
 public class ProjectWindow extends JFrame {
     private final StorageManager storageManager;
-    private final Logger logger;
     private final JDE instance;
 
     private final JSplitPane projectEditorSplitPane;
@@ -39,7 +37,6 @@ public class ProjectWindow extends JFrame {
 
     public ProjectWindow(JDE instance, File directory) throws IOException {
         this.instance = instance;
-        this.logger = this.instance.getLogger();
         this.storageManager = this.instance.getStorageManager();
 
         // UI setup - Create the elements
@@ -103,7 +100,7 @@ public class ProjectWindow extends JFrame {
             final String text = String.format("Unable to read the file '%s', it will need a Reader written for it or will remain unsupported", file.getName());
             // HTML so the label wraps to the width it's given
             this.projectEditorSplitPane.setRightComponent(new JLabel("<html><div align='center'>" + text + "</div></html>", SwingConstants.CENTER));
-            this.logger.severe(text);
+            //this.logger.severe(text);
         }
     }
 

@@ -1,8 +1,8 @@
 package com.imjustdoom.doomsjde.ui.objects;
 
 import com.imjustdoom.doomsjde.api.JDE;
-import com.imjustdoom.doomsjde.api.storage.objects.Settings;
-import com.imjustdoom.doomsjde.api.storage.objects.WorkspaceState;
+import com.parseley.storage.objects.Settings;
+import com.parseley.storage.objects.WorkspaceState;
 import com.imjustdoom.doomsjde.api.syntax.GenericReader;
 import com.imjustdoom.doomsjde.api.syntax.ReadableType;
 import org.fife.ui.autocomplete.*;

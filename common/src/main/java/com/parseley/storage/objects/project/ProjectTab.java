@@ -1,4 +1,4 @@
-package com.imjustdoom.doomsjde.api.storage.objects.project;
+package com.parseley.storage.objects.project;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

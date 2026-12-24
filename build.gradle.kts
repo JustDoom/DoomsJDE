@@ -21,7 +21,6 @@ dependencies {
 
     implementation(libs.bundles.fifesoft)
     implementation(libs.bundles.formdev)
-    implementation(libs.bundles.jackson)
 
     api(project(":common"))
 }

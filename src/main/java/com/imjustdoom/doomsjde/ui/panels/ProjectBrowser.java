@@ -2,7 +2,7 @@ package com.imjustdoom.doomsjde.ui.panels;
 
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import com.imjustdoom.doomsjde.api.JDE;
-import com.imjustdoom.doomsjde.api.storage.StorageManager;
+import com.parseley.storage.StorageManager;
 import com.imjustdoom.doomsjde.ui.ProjectWindow;
 import com.imjustdoom.doomsjde.ui.objects.Island;
 import org.jspecify.annotations.NonNull;
@@ -11,18 +11,15 @@ import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.logging.Logger;
 
 public class ProjectBrowser extends JFrame {
 
     private final JDE instance;
     private final StorageManager storageManager;
-    private final Logger logger;
 
     public ProjectBrowser(@NonNull final JDE instance) {
         this.instance = instance;
         this.storageManager = this.instance.getStorageManager();
-        this.logger = this.instance.getLogger();
     }
 
     public ProjectBrowser init() {
@@ -47,7 +44,7 @@ public class ProjectBrowser extends JFrame {
                         }
 
                         if (!chooser.getSelectedFile().isDirectory()) {
-                            this.logger.warning("A valid directory must have been selected!");
+                            //this.logger.warning("A valid directory must have been selected!");
 
                             return;
                         }

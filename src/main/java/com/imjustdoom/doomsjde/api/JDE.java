@@ -1,43 +1,34 @@
 package com.imjustdoom.doomsjde.api;
 
 import com.formdev.flatlaf.intellijthemes.FlatDraculaIJTheme;
-import com.imjustdoom.doomsjde.api.storage.StorageManager;
-import com.imjustdoom.doomsjde.api.storage.objects.Settings;
+import com.parseley.Parseley;
+import com.parseley.storage.StorageManager;
+import com.parseley.storage.objects.Settings;
 import com.imjustdoom.doomsjde.api.enums.ImageIcons;
 import com.imjustdoom.doomsjde.ui.panels.ProjectBrowser;
-import org.jspecify.annotations.NullMarked;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Optional;
-import java.util.logging.Logger;
 
-@NullMarked
 public final class JDE {
 
-    private final StorageManager storageManager;
-
-    private final Path directory;
-    private final Logger logger;
-
-    private Settings settings;
+    private final Parseley parseley;
 
     public JDE() {
-        this.storageManager = new StorageManager(
-                this.directory = Paths.get(System.getProperty("user.home")).resolve(".jde"),
-                this.logger = Logger.getLogger("JDE")
-        );
-
-        this.settings = new Settings();
+        this.parseley = new Parseley();
     }
 
+    private StorageManager storageManager;
+    private Settings settings;
+
     public void init() {
-        this.storageManager.init();
+        this.parseley.init();
+
+        this.storageManager = this.parseley.getStorageManager();
 
         this.settings = this.storageManager.getSettings();
 
@@ -76,15 +67,15 @@ public final class JDE {
         return Optional.ofNullable(image);
     }
 
+    public Parseley getParseley() {
+        return this.parseley;
+    }
+
     public StorageManager getStorageManager() {
-        return this.storageManager;
+        return this.parseley.getStorageManager();
     }
 
     public Settings getSettings() {
         return this.settings;
-    }
-
-    public Logger getLogger() {
-        return this.logger;
     }
 }

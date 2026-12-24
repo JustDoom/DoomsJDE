@@ -1,4 +1,4 @@
-package com.imjustdoom.doomsjde.api.storage.objects;
+package com.parseley.storage.objects;
 
 public class Settings {
     public int zoomLevel = 14;
