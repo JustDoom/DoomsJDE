@@ -6,6 +6,7 @@ jspecify = "1.0.1" # https://jspecify.dev/docs/using/
 shadow = "9.6.1" # https://github.com/GradleUp/shadow/
 
 ## UI API
+javafx-ikonli = "12.4.0" # https://kordamp.org/ikonli/
 javafx = "0.1.0" # https://github.com/openjfx/javafx-gradle-plugin/
 atlantafx = "3.0.0" # https://github.com/mkpaz/atlantafx/
 cssfx = "11.4.0" # https://github.com/mcfoggy/cssfx
@@ -26,6 +27,10 @@ junit-bom = "6.1.3"
 [libraries]
 # https://github.com/GradleUp/shadow
 shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+
+#  https://kordamp.org/ikonli/
+javafx-ikonli = { module = "org.kordamp.ikonli:ikonli-javafx", version.ref = "javafx-ikonli" }
+javafx-md = { module = "org.kordamp.ikonli:ikonli-materialdesign2-pack", version.ref = "javafx-ikonli" }
 
 # https://github.com/openjfx/javafx-gradle-plugin
 javafx = { module = "org.openjfx.javafxplugin:org.openjfx.javafxplugin.gradle.plugin", version.ref = "javafx" }
