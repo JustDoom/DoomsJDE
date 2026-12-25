@@ -1,5 +1,6 @@
-package com.parseley.storage.objects.project;
+package com.parseley.ui;
 
+import javafx.css.StyleableProperty;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
@@ -8,6 +9,9 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.paint.Paint;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+import org.kordamp.ikonli.Ikon;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 @NullMarked
 public final class ProjectButton {
@@ -22,11 +26,24 @@ public final class ProjectButton {
 
     private Background background = Background.EMPTY;
     private Insets margin = Insets.EMPTY;
-    private String text = "N/A";
+
+    private @Nullable FontIcon icon = null;
+
+    private String text = "";
     private String id = "button";
 
     public ProjectButton withBackground(final String value) {
         this.background = Background.fill(Paint.valueOf(value));
+
+        return this;
+    }
+
+    public ProjectButton withIcon(final Ikon icon, final int size) {
+        this.icon = FontIcon.of(icon, size);
+
+        //final String styling = "-fx-icon-size: %spx;".formatted(size);
+
+        //this.icon.setStyle("-fx-icon-size: 16px;");
 
         return this;
     }
@@ -80,9 +97,13 @@ public final class ProjectButton {
     }
 
     public Button build() {
-        final Button button = new Button(this.text);
+        final Button button = new Button();
 
         button.setOnAction(this.event);
+
+        if (!this.text.isEmpty()) {
+            button.setText(this.text);
+        }
 
         if (this.maxWidth > 0.0) {
             button.setMaxWidth(this.maxWidth);
@@ -107,6 +128,14 @@ public final class ProjectButton {
         if (this.margin != Insets.EMPTY) {
             BorderPane.setMargin(button, this.margin);
         }
+
+        if (this.icon != null) {
+            final StyleableProperty styleable = (StyleableProperty) button.graphicProperty();
+
+            styleable.applyStyle(null, this.icon);
+        }
+
+        button.setFocusTraversable(false);
 
         button.setId(this.id);
 
