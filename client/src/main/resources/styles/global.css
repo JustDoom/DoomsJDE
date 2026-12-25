@@ -1,5 +1,10 @@
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/fonts/jetbrains.ttf');
+}
+
 .root {
-    -fx-font-family: "Jetbrains Mono", "System", sans-serif;
+    -fx-font-family: 'JetBrains Mono';
     -fx-font-size: 16px;
 }
 
@@ -8,9 +13,5 @@
 }
 
 #settings:hover {
-    -fx-background-color: gray;
-}
-
-#settings {
-    -fx-text-fill: red;
+    -fx-background-color: "#e32249";
 }
