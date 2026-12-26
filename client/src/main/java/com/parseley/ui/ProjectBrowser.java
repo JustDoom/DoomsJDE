@@ -1,6 +1,7 @@
 package com.parseley.ui;
 
 import com.parseley.ParseleyClient;
+import com.parseley.storage.objects.project.Project;
 import com.parseley.ui.components.AbstractWindow;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
@@ -54,16 +55,33 @@ public class ProjectBrowser extends AbstractWindow {
                 .withAction(_ -> {
                     final DirectoryChooser chooser = new DirectoryChooser();
 
-                    chooser.setInitialDirectory(new File("."));
+                    chooser.setInitialDirectory(this.parseley.getRootDirectory().toFile());
 
                     chooser.setTitle("Project Browser");
 
                     final File file = chooser.showDialog(this.stage);
 
+                    final String fileName = file.getName();
+
+                    if (this.holder.hasProject(fileName)) {
+                        //todo() send message
+
+                        return;
+                    }
+
                     this.holder.addProject(
-                            file.getName(),
+                            fileName,
                             file.toPath()
                     );
+
+                    final Project project = this.holder.getProject(fileName);
+
+                    final Button projectButton = new ProjectButton()
+                            .withText("%s - %s".formatted(project.projectName, project.projectPath))
+                            .withAction(_ -> Logger.warn("This is the project %s".formatted(project.projectName)))
+                            .build();
+
+                    box.getChildren().add(projectButton);
                 })
                 .build());
 
