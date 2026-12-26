@@ -15,13 +15,16 @@ public class Parseley {
 
     private final Path styleDirectory;
     private final Path homeDirectory;
+    private final Path rootDirectory;
+
 
     private final Path workspacePath;
     private final Path settingsPath;
     private final Path projectsPath;
 
     public Parseley() {
-        this.homeDirectory = Paths.get(System.getProperty("user.home")).resolve(".jde");
+        this.rootDirectory = Paths.get(System.getProperty("user.home"));
+        this.homeDirectory = this.rootDirectory.resolve(".jde");
         this.workspacePath = this.homeDirectory.resolve("workspace.json");
         this.settingsPath = this.homeDirectory.resolve("settings.json");
         this.projectsPath = this.homeDirectory.resolve("projects.json");
@@ -55,6 +58,10 @@ public class Parseley {
 
     public Path getHomeDirectory() {
         return this.homeDirectory;
+    }
+
+    public Path getRootDirectory() {
+        return this.rootDirectory;
     }
 
     public Path getWorkspacePath() {
