@@ -3,8 +3,10 @@ package com.parseley.ui;
 import javafx.css.StyleableProperty;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.event.EventType;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.paint.Paint;
@@ -16,7 +18,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 @NullMarked
 public final class ProjectButton {
 
-    private EventHandler<ActionEvent> event = _ -> {};
+    private EventHandler<MouseEvent> event = _ -> {};
 
     private double maxWidth = 0.0;
 
@@ -84,7 +86,7 @@ public final class ProjectButton {
         return this;
     }
 
-    public ProjectButton withAction(final EventHandler<ActionEvent> event) {
+    public ProjectButton withAction(final EventHandler<MouseEvent> event) {
         this.event = event;
 
         return this;
@@ -99,7 +101,7 @@ public final class ProjectButton {
     public Button build() {
         final Button button = new Button();
 
-        button.setOnAction(this.event);
+        button.setOnMouseClicked(this.event);
 
         if (!this.text.isEmpty()) {
             button.setText(this.text);
