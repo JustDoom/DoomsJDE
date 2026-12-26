@@ -2,6 +2,7 @@ package com.parseley.storage;
 
 import com.parseley.Parseley;
 import com.parseley.files.FileManager;
+import com.parseley.files.types.JsonCustomFile;
 import com.parseley.storage.objects.ClientSettings;
 import com.parseley.storage.objects.project.Project;
 import org.jspecify.annotations.NonNull;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public final class StorageHolder {
 
@@ -43,11 +45,11 @@ public final class StorageHolder {
                 project.projectName = projectName;
 
                 configuration.node(projectName).set(Project.class, project);
+
+                config.save();
             } catch (final SerializationException exception) {
                 exception.printStackTrace();
             }
-
-            config.save();
         });
     }
 
@@ -95,6 +97,18 @@ public final class StorageHolder {
         });
 
         return projects.getFirst();
+    }
+
+    public boolean hasProject(final String name) {
+        final Optional<BasicConfigurationNode> optional = this.fileManager.getConfig(this.projectPath);
+
+        if (optional.isEmpty()) {
+            return false;
+        }
+
+        final BasicConfigurationNode config = optional.get();
+
+        return config.hasChild(name);
     }
 
     public Map<String, Project> getProjects() {
