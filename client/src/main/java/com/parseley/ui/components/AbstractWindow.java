@@ -32,12 +32,18 @@ public abstract class AbstractWindow {
         this.path = this.parseley.getStyleDirectory();
     }
 
-    public void execute() {
+    public abstract <T extends AbstractWindow> T init();
+
+    public void execute(final boolean isMainMenu) {
         this.parseley.readLogo(ImageIcons.LOGO).ifPresent(logo -> this.stage.getIcons().add(logo));
 
         this.stage.setOnHidden(_ -> {
             this.stage.setScene(null);
         });
+
+        if (isMainMenu) {
+            return;
+        }
 
         this.stage.setOnCloseRequest(_ -> {
             this.stage.close();

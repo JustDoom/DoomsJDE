@@ -7,7 +7,6 @@ import com.parseley.storage.objects.ClientSettings;
 import com.parseley.ui.ProjectBrowser;
 import fr.brouillard.oss.cssfx.CSSFX;
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.stage.Stage;
 
 public class ParseleyClient extends Application {
@@ -27,8 +26,6 @@ public class ParseleyClient extends Application {
 
     @Override
     public void start(final Stage stage) {
-        Platform.setImplicitExit(false);
-
         final ClientSettings settings = this.parseley.getStorageHolder().getSettings();
 
         switch (settings.theme) {

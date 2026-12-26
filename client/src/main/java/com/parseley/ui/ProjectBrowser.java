@@ -15,6 +15,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
+import org.jspecify.annotations.NonNull;
 import org.kordamp.ikonli.materialdesign2.MaterialDesignC;
 import org.tinylog.Logger;
 import java.io.File;
@@ -25,8 +26,9 @@ public class ProjectBrowser extends AbstractWindow {
         super(client, stage);
     }
 
-    public ProjectBrowser init() {
-        super.execute();
+    @Override
+    public @NonNull final ProjectBrowser init() {
+        super.execute(true);
 
         final BorderPane root = new BorderPane();
 
@@ -112,7 +114,11 @@ public class ProjectBrowser extends AbstractWindow {
         this.holder.getProjects().forEach((_, project) -> {
             final Button projectButton = new ProjectButton()
                     .withText("%s - %s".formatted(project.projectName, project.projectPath))
-                    .withAction(_ -> Logger.warn("Generic click type %s".formatted(project.projectName)))
+                    .withAction(_ -> {
+                        this.stage.close();
+
+                        new ProjectWindow(this.client, project, this.stage).init();
+                    })
                     .withMaxHeight(MAX_BUTTON_HEIGHT)
                     .withPrefHeight(MAX_BUTTON_HEIGHT)
                     .build();
