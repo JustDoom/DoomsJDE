@@ -11,8 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Separator;
-import javafx.scene.control.TextArea;
-import javafx.scene.input.MouseButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.DirectoryChooser;
@@ -65,6 +63,12 @@ public class ProjectBrowser extends AbstractWindow {
 
                     final File file = chooser.showDialog(this.stage);
 
+                    if (file == null) {
+                        //todo() send message
+
+                        return;
+                    }
+
                     final String fileName = file.getName();
 
                     if (this.holder.hasProject(fileName)) {
@@ -85,19 +89,38 @@ public class ProjectBrowser extends AbstractWindow {
                             .withAction(_ -> Logger.warn("This is the project %s".formatted(project.projectName)))
                             .build();
 
+                    final ContextMenu contextMenu = new ContextMenu();
+
+                    final MenuItem item = new MenuItem("Delete");
+
+                    item.setOnAction(_ -> {
+                        this.holder.removeProject(project.projectName);
+
+                        box.getChildren().remove(projectButton);
+                    });
+
+                    contextMenu.getItems().addAll(item);
+
+                    projectButton.setContextMenu(contextMenu);
+
                     box.getChildren().add(projectButton);
                 })
                 .build());
+
+        int MAX_BUTTON_HEIGHT = 40;
 
         this.holder.getProjects().forEach((_, project) -> {
             final Button projectButton = new ProjectButton()
                     .withText("%s - %s".formatted(project.projectName, project.projectPath))
                     .withAction(_ -> Logger.warn("Generic click type %s".formatted(project.projectName)))
+                    .withMaxHeight(MAX_BUTTON_HEIGHT)
+                    .withPrefHeight(MAX_BUTTON_HEIGHT)
                     .build();
 
             final ContextMenu contextMenu = new ContextMenu();
 
             final MenuItem item = new MenuItem("Delete");
+
             item.setOnAction(_ -> {
                 this.holder.removeProject(project.projectName);
 
@@ -111,7 +134,7 @@ public class ProjectBrowser extends AbstractWindow {
             box.getChildren().add(projectButton);
         });
 
-        box.setAlignment(Pos.BASELINE_CENTER);
+        box.setAlignment(Pos.TOP_CENTER);
 
         rightPane.setCenter(box);
 
@@ -130,6 +153,7 @@ public class ProjectBrowser extends AbstractWindow {
         super.post(scene);
 
         this.stage.setScene(scene);
+        //this.stage.initStyle(StageStyle.EXTENDED);
 
         this.stage.show();
 
