@@ -9,7 +9,13 @@
 }
 
 .separator:horizontal .line {
-    -fx-border-color: "#626885";
+    -fx-border-color: "#EB306240";
+    -fx-border-width: 0.4px;
+}
+
+.separator:vertical .line {
+    -fx-border-color: "#EB306240";
+    -fx-border-width: 0.4px;
 }
 
 #settings:hover {

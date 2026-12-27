@@ -1,22 +1,30 @@
 package com.parseley.ui;
 
 import com.parseley.ParseleyClient;
+import com.parseley.api.enums.ImageIcons;
 import com.parseley.storage.objects.project.Project;
 import com.parseley.ui.components.AbstractWindow;
 import com.parseley.ui.reusable.ProjectButton;
 import com.parseley.ui.reusable.ProjectMenu;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
-import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Separator;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.HeaderBar;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import org.jspecify.annotations.NonNull;
 import org.kordamp.ikonli.materialdesign2.MaterialDesignC;
 import org.tinylog.Logger;
@@ -32,9 +40,37 @@ public class ProjectBrowser extends AbstractWindow {
     public @NonNull final ProjectBrowser init() {
         super.execute(true);
 
+        this.stage.initStyle(StageStyle.EXTENDED);
+
+        final HeaderBar header = new HeaderBar();
+
+        final Label title = new Label("Welcome to Parseley!");
+
+        this.parseley.readLogo(ImageIcons.LOGO).ifPresent(logo -> { //todo() move to css file
+            final ImageView view = new ImageView(logo);
+
+            view.setFitHeight(18);
+            view.setFitHeight(18);
+            view.setPreserveRatio(true);
+
+            title.setGraphic(view);
+        });
+
+        title.setPadding(new Insets(5));
+
+        header.setLeft(title);
+
+        final Separator separator = new Separator(Orientation.HORIZONTAL);
+        separator.setValignment(VPos.TOP);
+        separator.setPadding(Insets.EMPTY);
+
+        final VBox topContainer = new VBox(header, separator);
+
+        final BorderPane eastPane = new BorderPane();
+        final BorderPane westPane = new BorderPane();
         final BorderPane root = new BorderPane();
 
-        final BorderPane navigation = new BorderPane();
+        root.setTop(topContainer);
 
         final Button button = new ProjectButton()
                 .withMaxHeight(32)
@@ -46,119 +82,76 @@ public class ProjectBrowser extends AbstractWindow {
                 .withId("settings")
                 .build();
 
-        navigation.setBottom(button);
+        eastPane.setPrefWidth(200);
+        eastPane.setMaxWidth(Region.USE_PREF_SIZE);
+        eastPane.setPrefHeight(650);
 
-        navigation.setPrefWidth(50);
+        eastPane.setBottom(button);
 
-        root.setLeft(navigation);
+        final HBox eastContainer = new HBox(eastPane, new Separator(Orientation.VERTICAL));
 
-        final BorderPane rightPane = new BorderPane();
+        final VBox parentContainer = new VBox();
+        final VBox projectContainer = new VBox();
+        final HBox container = new HBox();
 
-        final VBox box = new VBox();
+        container.getChildren().add(new ProjectButton().withMaxHeight(12).withAction(_ -> {
 
-        final int MAX_BUTTON_HEIGHT = 40;
+        }).withText("New Project").build());
+        container.getChildren().add(new ProjectButton().withMaxHeight(12).withAction(_ -> {
+            final DirectoryChooser chooser = new DirectoryChooser();
 
-        rightPane.setTop(new ProjectButton()
-                .withText("Select Project")
-                .withAction(_ -> {
-                    final DirectoryChooser chooser = new DirectoryChooser();
+            chooser.setInitialDirectory(this.parseley.getRootDirectory().toFile());
 
-                    chooser.setInitialDirectory(this.parseley.getRootDirectory().toFile());
+            chooser.setTitle("Project Browser");
 
-                    chooser.setTitle("Project Browser");
+            final File file = chooser.showDialog(this.stage);
 
-                    final File file = chooser.showDialog(this.stage);
+            if (file == null) {
+                //todo() send message
 
-                    if (file == null) {
-                        //todo() send message
+                return;
+            }
 
-                        return;
-                    }
+            final String fileName = file.getName();
 
-                    final String fileName = file.getName();
+            if (this.holder.hasProject(fileName)) {
+                //todo() send message
 
-                    if (this.holder.hasProject(fileName)) {
-                        //todo() send message
+                return;
+            }
 
-                        return;
-                    }
+            this.holder.addProject(
+                    fileName,
+                    file.toPath()
+            );
 
-                    this.holder.addProject(
-                            fileName,
-                            file.toPath()
-                    );
+            final Project project = this.holder.getProject(fileName);
 
-                    final Project project = this.holder.getProject(fileName);
+            projectContainer.getChildren().add(buildButton(project, 40, projectContainer));
+        }).withText("Open Project").build());
+        container.getChildren().add(new ProjectButton().withMaxHeight(12).withAction(_ -> {
 
-                    final Button projectButton = new ProjectButton()
-                            .withText("%s - %s".formatted(project.projectName, project.projectPath))
-                            .withAction(event -> {
-                                if (event.getButton() == MouseButton.PRIMARY) {
-                                    this.stage.close();
+        }).withText("Clone Repository").build());
 
-                                    new ProjectWindow(this.client, project, this.stage).init();
-                                }
-                            })
-                            .withMaxHeight(MAX_BUTTON_HEIGHT)
-                            .withPrefHeight(MAX_BUTTON_HEIGHT)
-                            .withContextMenu(new ProjectMenu())
-                            .build(index -> {
-                                index.addItem(
-                                        new MenuItem("Delete"),
-                                        _ -> {
-                                            this.holder.removeProject(project.projectName);
+        container.setPadding(new Insets(15));
+        container.setSpacing(10.0);
+        container.setStyle("-fx-font-size: 14px;");
 
-                                            index.getButton().ifPresent(slot -> {
-                                                box.getChildren().remove(slot);
-                                            });
-                                        }
-                                );
-                            });
+        parentContainer.setFillWidth(false);
 
-                    box.getChildren().add(projectButton);
-                })
-                .build());
+        parentContainer.getChildren().add(container);
 
-        this.holder.getProjects().forEach((_, project) -> {
-            final Button projectButton = new ProjectButton()
-                    .withText("%s - %s".formatted(project.projectName, project.projectPath))
-                    .withAction(event -> {
-                        if (event.getButton() == MouseButton.PRIMARY) {
-                            this.close();
+        populate(40, projectContainer);
 
-                            new ProjectWindow(this.client, project, this.stage).init();
-                        }
-                    })
-                    .withMaxHeight(MAX_BUTTON_HEIGHT)
-                    .withPrefHeight(MAX_BUTTON_HEIGHT)
-                    .withContextMenu(new ProjectMenu())
-                    .build(index -> {
-                        index.addItem(
-                                new MenuItem("Delete"),
-                                _ -> {
-                                    this.holder.removeProject(project.projectName);
+        parentContainer.getChildren().add(projectContainer);
 
-                                    index.getButton().ifPresent(slot -> {
-                                        box.getChildren().remove(slot);
-                                    });
-                                }
-                        );
-                    });
+        westPane.setLeft(parentContainer);
 
-            box.getChildren().add(projectButton);
-        });
-
-        box.setAlignment(Pos.TOP_CENTER);
-
-        rightPane.setCenter(box);
-
-        rightPane.setMinWidth(300);
-
-        root.setRight(rightPane);
-
-        root.setCenter(new Separator(Orientation.VERTICAL));
+        root.setLeft(eastContainer);
+        root.setRight(westPane);
 
         this.stage.setTitle("Welcome to Parseley!");
+
         this.stage.setMinHeight(650);
         this.stage.setMinWidth(800);
 
@@ -167,10 +160,42 @@ public class ProjectBrowser extends AbstractWindow {
         super.post(scene);
 
         this.stage.setScene(scene);
-        //this.stage.initStyle(StageStyle.EXTENDED);
 
         this.stage.show();
 
         return this;
+    }
+
+    public Button buildButton(final Project project, final int height, final Pane pane) {
+        return new ProjectButton()
+                .withText("%s - %s".formatted(project.projectName, project.projectPath))
+                .withAction(event -> {
+                    if (event.getButton() == MouseButton.PRIMARY) {
+                        this.close();
+
+                        new ProjectWindow(this.client, project, this.stage).init();
+                    }
+                })
+                .withMaxHeight(height)
+                .withPrefHeight(height)
+                .withContextMenu(new ProjectMenu())
+                .build(index -> {
+                    index.addItem(
+                            new MenuItem("Delete"),
+                            _ -> {
+                                this.holder.removeProject(project.projectName);
+
+                                index.getButton().ifPresent(slot -> {
+                                    pane.getChildren().remove(slot);
+                                });
+                            }
+                    );
+                });
+    }
+
+    public void populate(final int height, final Pane pane) {
+        this.holder.getProjects().forEach((_, project) -> {
+            pane.getChildren().add(buildButton(project, height, pane));
+        });
     }
 }
