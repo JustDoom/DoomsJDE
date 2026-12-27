@@ -3,14 +3,16 @@ package com.parseley.ui;
 import com.parseley.ParseleyClient;
 import com.parseley.storage.objects.project.Project;
 import com.parseley.ui.components.AbstractWindow;
+import com.parseley.ui.reusable.ProjectButton;
+import com.parseley.ui.reusable.ProjectMenu;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Separator;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.DirectoryChooser;
@@ -54,6 +56,8 @@ public class ProjectBrowser extends AbstractWindow {
 
         final VBox box = new VBox();
 
+        final int MAX_BUTTON_HEIGHT = 40;
+
         rightPane.setTop(new ProjectButton()
                 .withText("Select Project")
                 .withAction(_ -> {
@@ -88,54 +92,58 @@ public class ProjectBrowser extends AbstractWindow {
 
                     final Button projectButton = new ProjectButton()
                             .withText("%s - %s".formatted(project.projectName, project.projectPath))
-                            .withAction(_ -> Logger.warn("This is the project %s".formatted(project.projectName)))
-                            .build();
+                            .withAction(event -> {
+                                if (event.getButton() == MouseButton.PRIMARY) {
+                                    this.stage.close();
 
-                    final ContextMenu contextMenu = new ContextMenu();
+                                    new ProjectWindow(this.client, project, this.stage).init();
+                                }
+                            })
+                            .withMaxHeight(MAX_BUTTON_HEIGHT)
+                            .withPrefHeight(MAX_BUTTON_HEIGHT)
+                            .withContextMenu(new ProjectMenu())
+                            .build(index -> {
+                                index.addItem(
+                                        new MenuItem("Delete"),
+                                        _ -> {
+                                            this.holder.removeProject(project.projectName);
 
-                    final MenuItem item = new MenuItem("Delete");
-
-                    item.setOnAction(_ -> {
-                        this.holder.removeProject(project.projectName);
-
-                        box.getChildren().remove(projectButton);
-                    });
-
-                    contextMenu.getItems().addAll(item);
-
-                    projectButton.setContextMenu(contextMenu);
+                                            index.getButton().ifPresent(slot -> {
+                                                box.getChildren().remove(slot);
+                                            });
+                                        }
+                                );
+                            });
 
                     box.getChildren().add(projectButton);
                 })
                 .build());
 
-        int MAX_BUTTON_HEIGHT = 40;
-
         this.holder.getProjects().forEach((_, project) -> {
             final Button projectButton = new ProjectButton()
                     .withText("%s - %s".formatted(project.projectName, project.projectPath))
-                    .withAction(_ -> {
-                        this.stage.close();
+                    .withAction(event -> {
+                        if (event.getButton() == MouseButton.PRIMARY) {
+                            this.stage.close();
 
-                        new ProjectWindow(this.client, project, this.stage).init();
+                            new ProjectWindow(this.client, project, this.stage).init();
+                        }
                     })
                     .withMaxHeight(MAX_BUTTON_HEIGHT)
                     .withPrefHeight(MAX_BUTTON_HEIGHT)
-                    .build();
+                    .withContextMenu(new ProjectMenu())
+                    .build(index -> {
+                        index.addItem(
+                                new MenuItem("Delete"),
+                                _ -> {
+                                    this.holder.removeProject(project.projectName);
 
-            final ContextMenu contextMenu = new ContextMenu();
-
-            final MenuItem item = new MenuItem("Delete");
-
-            item.setOnAction(_ -> {
-                this.holder.removeProject(project.projectName);
-
-                box.getChildren().remove(projectButton);
-            });
-
-            contextMenu.getItems().addAll(item);
-
-            projectButton.setContextMenu(contextMenu);
+                                    index.getButton().ifPresent(slot -> {
+                                        box.getChildren().remove(slot);
+                                    });
+                                }
+                        );
+                    });
 
             box.getChildren().add(projectButton);
         });

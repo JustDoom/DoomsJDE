@@ -3,6 +3,7 @@ package com.parseley.ui;
 import com.parseley.ParseleyClient;
 import com.parseley.storage.objects.project.Project;
 import com.parseley.ui.components.AbstractWindow;
+import com.parseley.ui.reusable.ProjectButton;
 import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;

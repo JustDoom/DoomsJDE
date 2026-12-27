@@ -1,9 +1,7 @@
-package com.parseley.ui;
+package com.parseley.ui.reusable;
 
 import javafx.css.StyleableProperty;
-import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.event.EventType;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
@@ -14,6 +12,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.kordamp.ikonli.Ikon;
 import org.kordamp.ikonli.javafx.FontIcon;
+import java.util.function.Consumer;
 
 @NullMarked
 public final class ProjectButton {
@@ -29,6 +28,7 @@ public final class ProjectButton {
     private Background background = Background.EMPTY;
     private Insets margin = Insets.EMPTY;
 
+    private @Nullable ProjectMenu contextMenu = null;
     private @Nullable FontIcon icon = null;
 
     private String text = "";
@@ -40,12 +40,14 @@ public final class ProjectButton {
         return this;
     }
 
+    public ProjectButton withContextMenu(final ProjectMenu contextMenu) {
+        this.contextMenu = contextMenu;
+
+        return this;
+    }
+
     public ProjectButton withIcon(final Ikon icon, final int size) {
         this.icon = FontIcon.of(icon, size);
-
-        //final String styling = "-fx-icon-size: %spx;".formatted(size);
-
-        //this.icon.setStyle("-fx-icon-size: 16px;");
 
         return this;
     }
@@ -98,7 +100,7 @@ public final class ProjectButton {
         return this;
     }
 
-    public Button build() {
+    public Button build(final Consumer<ProjectMenu> consumer) {
         final Button button = new Button();
 
         button.setOnMouseClicked(this.event);
@@ -137,10 +139,22 @@ public final class ProjectButton {
             styleable.applyStyle(null, this.icon);
         }
 
+        if (this.contextMenu != null) {
+            this.contextMenu.setButton(button);
+
+            consumer.accept(this.contextMenu);
+
+            button.setContextMenu(this.contextMenu.getContextMenu());
+        }
+
         button.setFocusTraversable(false);
 
         button.setId(this.id);
 
         return button;
+    }
+
+    public Button build() {
+        return build(_ -> {});
     }
 }
