@@ -54,7 +54,6 @@ public abstract class AbstractFileManager<F> {
                 Files.createDirectories(path);
             } catch (final Exception exception) {
                 exception.printStackTrace();
-                //throw new CustomException("Failed to create %s".formatted(path), exception);
             }
         }
 
@@ -62,7 +61,6 @@ public abstract class AbstractFileManager<F> {
             final Set<JarEntry> entries = jar.stream().filter(entry -> !entry.getName().endsWith(".class"))
                     .filter(entry -> !entry.getName().startsWith("META-INF"))
                     .filter(entry -> !entry.isDirectory())
-                    .filter(entry -> !entry.getName().equalsIgnoreCase("velocity-plugin.json"))
                     .filter(entry -> entry.getName().startsWith(jarFolder.isBlank() ? folder : jarFolder))
                     .filter(entry -> entry.getName().endsWith(fileType))
                     .collect(Collectors.toSet());
