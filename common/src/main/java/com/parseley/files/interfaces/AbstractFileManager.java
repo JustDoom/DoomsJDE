@@ -1,8 +1,8 @@
 package com.parseley.files.interfaces;
 
 import com.parseley.files.types.JsonCustomFile;
+import io.methvin.watcher.DirectoryChangeListener;
 import org.spongepowered.configurate.BasicConfigurationNode;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URISyntaxException;
@@ -29,6 +29,12 @@ public abstract class AbstractFileManager<F> {
     public abstract Optional<JsonCustomFile> getCustomFile(final Path path);
 
     public abstract F addPath(final Path path);
+
+    public abstract F watchPath(final Path path, final String extension, final DirectoryChangeListener listener);
+
+    public abstract boolean hasWatcher(final Path path);
+
+    public abstract F stopWatchingPath(final Path path);
 
     public abstract F init();
 

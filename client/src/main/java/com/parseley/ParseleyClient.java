@@ -5,7 +5,6 @@ import atlantafx.base.theme.PrimerLight;
 import atlantafx.base.theme.ThemeManager;
 import com.parseley.storage.objects.ClientSettings;
 import com.parseley.ui.ProjectBrowser;
-import fr.brouillard.oss.cssfx.CSSFX;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -19,8 +18,6 @@ public class ParseleyClient extends Application {
 
     @Override
     public void init() {
-        CSSFX.start();
-
         this.parseley.init();
     }
 

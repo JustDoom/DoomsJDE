@@ -8,7 +8,5 @@ dependencies {
     implementation(libs.javafx.ikonli)
     implementation(libs.javafx.md)
 
-    implementation(libs.cssfx)
-
     compileOnlyApi(project(":common"))
 }

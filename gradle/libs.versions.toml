@@ -9,7 +9,8 @@ shadow = "9.6.1" # https://github.com/GradleUp/shadow/
 javafx-ikonli = "12.4.0" # https://kordamp.org/ikonli/
 javafx = "0.1.0" # https://github.com/openjfx/javafx-gradle-plugin/
 atlantafx = "3.0.0" # https://github.com/mkpaz/atlantafx/
-cssfx = "11.4.0" # https://github.com/mcfoggy/cssfx
+
+directory-watcher = "0.19.1" # https://github.com/gmethvin/directory-watcher/
 
 ## Configurate API
 configurate = "4.6.0" # https://github.com/ryderbelserion/Configurate/
@@ -34,10 +35,10 @@ javafx-md = { module = "org.kordamp.ikonli:ikonli-materialdesign2-pack", version
 
 # https://github.com/openjfx/javafx-gradle-plugin
 javafx = { module = "org.openjfx.javafxplugin:org.openjfx.javafxplugin.gradle.plugin", version.ref = "javafx" }
+# https://github.com/gmethvin/directory-watcher/
+directory-watcher = { module = "io.methvin:directory-watcher", version.ref = "directory-watcher" }
 # https://github.com/mkpaz/atlantafx
 atlantafx-base = { module = "io.github.mkpaz:atlantafx-base", version.ref = "atlantafx" }
-# https://github.com/mcfoggy/cssfx
-cssfx = { module = "fr.brouillard.oss:cssfx", version.ref = "cssfx" }
 
 # https://jspecify.dev/docs/using/
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }

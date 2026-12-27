@@ -124,7 +124,7 @@ public class ProjectBrowser extends AbstractWindow {
                     .withText("%s - %s".formatted(project.projectName, project.projectPath))
                     .withAction(event -> {
                         if (event.getButton() == MouseButton.PRIMARY) {
-                            this.stage.close();
+                            this.close();
 
                             new ProjectWindow(this.client, project, this.stage).init();
                         }
